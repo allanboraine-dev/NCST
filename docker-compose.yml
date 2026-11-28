@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ncst_prod
+      POSTGRES_USER: ncst_admin
+      POSTGRES_PASSWORD: change_me_in_prod
+    ports:
+      - "5432:5432"
+    volumes:
+      - ncst_pg_data:/var/lib/postgresql/data
+      - ./supabase/migrations:/docker-entrypoint-initdb.d:ro
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      STORAGE_PROVIDER: s3
+      AWS_REGION: af-south-1
+      ERP_PROVIDER: erpnext_v16
+      DATABASE_URL: postgresql://ncst_admin:change_me_in_prod@postgres:5432/ncst_prod
+    depends_on:
+      - postgres
+
+volumes:
+  ncst_pg_data:
