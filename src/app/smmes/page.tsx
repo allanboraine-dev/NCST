@@ -16,10 +16,27 @@ export default function SmmeCrmPage() {
 
   const [newLegalName, setNewLegalName] = useState("");
   const [newTradingName, setNewTradingName] = useState("");
-  const [newCipc, setNewCipc] = useState("2025/102938/07");
+  const [newCipc, setNewCipc] = useState("");
   const [newSector, setNewSector] = useState<Sector>("Manufacturing");
   const [newFacility, setNewFacility] = useState<SmmeRecord["facility"]>("Kimberley Hub A");
+  const [newUnitNo, setNewUnitNo] = useState("");
+  const [newDistrict, setNewDistrict] = useState("Frances Baard");
   const [newOwner, setNewOwner] = useState("");
+  const [newIdNumber, setNewIdNumber] = useState("");
+  const [newTaxNo, setNewTaxNo] = useState("");
+  const [newVatNo, setNewVatNo] = useState("");
+  const [newBbbeeLevel, setNewBbbeeLevel] = useState(1);
+  const [newBbbeeExpiry, setNewBbbeeExpiry] = useState("2027-12-31");
+  const [newTaxClearanceExpiry, setNewTaxClearanceExpiry] = useState("2027-12-31");
+  const [newBankAccount, setNewBankAccount] = useState("");
+  const [newMonthlyRevenue, setNewMonthlyRevenue] = useState(0);
+  const [newEmployeesCount, setNewEmployeesCount] = useState(1);
+  const [newIsPdi, setNewIsPdi] = useState(true);
+  const [newIsWomen, setNewIsWomen] = useState(false);
+  const [newIsYouth, setNewIsYouth] = useState(false);
+  const [newIsDisability, setNewIsDisability] = useState(false);
+  const [newAssignedEdo, setNewAssignedEdo] = useState("22222222-2222-2222-2222-222222222203");
+  const [newPopiaConsent, setNewPopiaConsent] = useState(false);
 
   const filtered = useMemo(() => {
     return visibleSmmes.filter((s) => {
@@ -38,42 +55,57 @@ export default function SmmeCrmPage() {
   const selected = visibleSmmes.find((s) => s.id === selectedId) || filtered[0] || null;
   const unmasked = canViewUnmaskedPii(currentUser.role);
 
+  const edoOptions = [
+    { id: "22222222-2222-2222-2222-222222222203", name: "Thandiwe Ndlovu", facility: "Hub A" },
+    { id: "22222222-2222-2222-2222-222222222204", name: "Pieter van der Merwe", facility: "Hub B" },
+  ];
+
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newLegalName.trim() || !newTradingName.trim()) return;
+    if (!newLegalName.trim() || !newTradingName.trim() || !newPopiaConsent) return;
+    const edo = edoOptions.find((e) => e.id === newAssignedEdo) || edoOptions[0];
     addSmme({
       legal_name: newLegalName.trim(),
       trading_name: newTradingName.trim(),
       cipc_reg_no: newCipc.trim(),
-      tax_no: "9988776655",
-      vat_no: null,
-      bbbee_level: 1,
-      bbbee_expiry: "2027-11-30",
-      tax_clearance_expiry: "2027-11-30",
+      tax_no: newTaxNo.trim(),
+      vat_no: newVatNo.trim() || null,
+      bbbee_level: newBbbeeLevel,
+      bbbee_expiry: newBbbeeExpiry,
+      tax_clearance_expiry: newTaxClearanceExpiry,
       sector: newSector,
       facility: newFacility,
-      unit_no: newFacility === "Rural Field Outreach" ? null : "Unit A-15",
-      district: "Frances Baard",
-      assigned_edo_id: "22222222-2222-2222-2222-222222222203",
-      assigned_edo_name: "Thandiwe Ndlovu",
+      unit_no: newUnitNo.trim() || null,
+      district: newDistrict.trim() || "Frances Baard",
+      assigned_edo_id: edo.id,
+      assigned_edo_name: edo.name,
       robodt_stage: "Recruit",
       stage_entered_at: new Date().toISOString(),
       syb_tier: "Pre-Incubation",
-      syb_score: 52,
-      is_pdi_owned: true,
-      is_women_owned: true,
-      is_youth_owned: false,
-      is_disability_owned: false,
-      owner_name: newOwner.trim() || "Synthetic Founder",
-      owner_id_number: "9001015009087",
-      bank_account_number: "62001122334",
-      monthly_revenue_zar: 25000,
-      employees_count: 3,
+      syb_score: 0,
+      is_pdi_owned: newIsPdi,
+      is_women_owned: newIsWomen,
+      is_youth_owned: newIsYouth,
+      is_disability_owned: newIsDisability,
+      owner_name: newOwner.trim() || "Unnamed Owner",
+      owner_id_number: newIdNumber.trim(),
+      bank_account_number: newBankAccount.trim(),
+      monthly_revenue_zar: newMonthlyRevenue,
+      employees_count: newEmployeesCount,
       status: "Active",
     });
     setNewLegalName("");
     setNewTradingName("");
+    setNewCipc("");
     setNewOwner("");
+    setNewIdNumber("");
+    setNewTaxNo("");
+    setNewVatNo("");
+    setNewBankAccount("");
+    setNewUnitNo("");
+    setNewMonthlyRevenue(0);
+    setNewEmployeesCount(1);
+    setNewPopiaConsent(false);
     setShowAddForm(false);
   };
 
@@ -109,63 +141,307 @@ export default function SmmeCrmPage() {
       {showAddForm && (
         <form
           onSubmit={handleCreate}
-          className="bg-white rounded-xl border border-emerald-200 p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4"
+          className="bg-white rounded-xl border border-emerald-200 p-6 shadow-sm space-y-5"
         >
-          <input
-            required
-            placeholder="Legal Name (e.g., Karoo Solar (Pty) Ltd)"
-            value={newLegalName}
-            onChange={(e) => setNewLegalName(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
-          />
-          <input
-            required
-            placeholder="Trading Name"
-            value={newTradingName}
-            onChange={(e) => setNewTradingName(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
-          />
-          <input
-            required
-            placeholder="CIPC Reg No."
-            value={newCipc}
-            onChange={(e) => setNewCipc(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
-          />
-          <select
-            value={newSector}
-            onChange={(e) => setNewSector(e.target.value as Sector)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
-          >
-            <option value="Manufacturing">Manufacturing</option>
-            <option value="ICT">ICT</option>
-            <option value="Renewable Energy">Renewable Energy</option>
-            <option value="Other">Other</option>
-          </select>
-          <select
-            value={newFacility}
-            onChange={(e) => setNewFacility(e.target.value as SmmeRecord["facility"])}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
-          >
-            <option value="Kimberley Hub A">Kimberley Hub A</option>
-            <option value="Kimberley Hub B">Kimberley Hub B</option>
-            <option value="Rural Field Outreach">Rural Field Outreach</option>
-          </select>
-          <input
-            placeholder="Primary Owner Full Name"
-            value={newOwner}
-            onChange={(e) => setNewOwner(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
-          />
-          <div className="md:col-span-3 flex items-center justify-between pt-2">
-            <span className="text-xs text-emerald-700 inline-flex items-center gap-1">
-              <ShieldCheck className="h-4 w-4" /> POPIA digital consent timestamp captured automatically
-            </span>
+          {/* Section 1: Enterprise Identity */}
+          <div>
+            <h3 className="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <Building2 className="h-4 w-4 text-emerald-700" /> Enterprise Identity
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Legal Name *</label>
+                <input
+                  required
+                  placeholder="e.g., Karoo Solar (Pty) Ltd"
+                  value={newLegalName}
+                  onChange={(e) => setNewLegalName(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Trading Name *</label>
+                <input
+                  required
+                  placeholder="e.g., Karoo Solar"
+                  value={newTradingName}
+                  onChange={(e) => setNewTradingName(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">CIPC Reg No. *</label>
+                <input
+                  required
+                  placeholder="e.g., 2024/407378/07"
+                  value={newCipc}
+                  onChange={(e) => setNewCipc(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Sector *</label>
+                <select
+                  value={newSector}
+                  onChange={(e) => setNewSector(e.target.value as Sector)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                >
+                  <option value="Manufacturing">Manufacturing</option>
+                  <option value="ICT">ICT</option>
+                  <option value="Renewable Energy">Renewable Energy</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Facility *</label>
+                <select
+                  value={newFacility}
+                  onChange={(e) => setNewFacility(e.target.value as SmmeRecord["facility"])}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                >
+                  <option value="Kimberley Hub A">Kimberley Hub A</option>
+                  <option value="Kimberley Hub B">Kimberley Hub B</option>
+                  <option value="Rural Field Outreach">Rural Field Outreach</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Unit / Bay No.</label>
+                <input
+                  placeholder="e.g., Unit A-01, Bay B-04"
+                  value={newUnitNo}
+                  onChange={(e) => setNewUnitNo(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">District *</label>
+                <select
+                  value={newDistrict}
+                  onChange={(e) => setNewDistrict(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                >
+                  <option value="Frances Baard">Frances Baard (Kimberley)</option>
+                  <option value="Pixley ka Seme (De Aar)">Pixley ka Seme (De Aar)</option>
+                  <option value="Pixley ka Seme (Colesberg)">Pixley ka Seme (Colesberg)</option>
+                  <option value="Pixley ka Seme (Prieska)">Pixley ka Seme (Prieska)</option>
+                  <option value="ZF Mgcawu (Upington)">ZF Mgcawu (Upington)</option>
+                  <option value="ZF Mgcawu (Postmasburg)">ZF Mgcawu (Postmasburg)</option>
+                  <option value="John Taolo Gaetsewe (Kuruman)">John Taolo Gaetsewe (Kuruman)</option>
+                  <option value="John Taolo Gaetsewe (Kathu)">John Taolo Gaetsewe (Kathu)</option>
+                  <option value="Namakwa (Springbok)">Namakwa (Springbok)</option>
+                  <option value="Frances Baard (Jan Kempdorp)">Frances Baard (Jan Kempdorp)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Assigned EDO *</label>
+                <select
+                  value={newAssignedEdo}
+                  onChange={(e) => setNewAssignedEdo(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                >
+                  {edoOptions.map((edo) => (
+                    <option key={edo.id} value={edo.id}>
+                      {edo.name} ({edo.facility})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Section 2: POPIA Protected Owner & Banking */}
+          <div className="pt-3 border-t border-slate-100">
+            <h3 className="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <Lock className="h-4 w-4 text-amber-600" /> POPIA Protected — Owner Identity & Banking
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Primary Owner Full Name *</label>
+                <input
+                  required
+                  placeholder="e.g., Nomsa Kgosi"
+                  value={newOwner}
+                  onChange={(e) => setNewOwner(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">SA ID Number *</label>
+                <input
+                  required
+                  placeholder="e.g., 8405120481082"
+                  maxLength={13}
+                  value={newIdNumber}
+                  onChange={(e) => setNewIdNumber(e.target.value.replace(/\D/g, "").slice(0, 13))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Bank Account Number *</label>
+                <input
+                  required
+                  placeholder="e.g., 62891044312"
+                  value={newBankAccount}
+                  onChange={(e) => setNewBankAccount(e.target.value.replace(/\D/g, ""))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 3: Tax & B-BBEE Compliance */}
+          <div className="pt-3 border-t border-slate-100">
+            <h3 className="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-emerald-700" /> Tax & B-BBEE Compliance
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">SARS Tax Number *</label>
+                <input
+                  required
+                  placeholder="e.g., 9045123881"
+                  value={newTaxNo}
+                  onChange={(e) => setNewTaxNo(e.target.value.replace(/\D/g, ""))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">VAT Number (if registered)</label>
+                <input
+                  placeholder="e.g., 4120987651"
+                  value={newVatNo}
+                  onChange={(e) => setNewVatNo(e.target.value.replace(/\D/g, ""))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Tax Clearance Expiry *</label>
+                <input
+                  required
+                  type="date"
+                  value={newTaxClearanceExpiry}
+                  onChange={(e) => setNewTaxClearanceExpiry(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">B-BBEE Level *</label>
+                <select
+                  value={newBbbeeLevel}
+                  onChange={(e) => setNewBbbeeLevel(Number(e.target.value))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                >
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map((lvl) => (
+                    <option key={lvl} value={lvl}>
+                      Level {lvl}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">B-BBEE Expiry *</label>
+                <input
+                  required
+                  type="date"
+                  value={newBbbeeExpiry}
+                  onChange={(e) => setNewBbbeeExpiry(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 4: Transformation Demographics & Operational Metrics */}
+          <div className="pt-3 border-t border-slate-100">
+            <h3 className="text-sm font-bold text-slate-800 mb-3">
+              Transformation Mandate & Operational Info
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Monthly Revenue (ZAR)</label>
+                <input
+                  type="number"
+                  min={0}
+                  placeholder="e.g., 185000"
+                  value={newMonthlyRevenue || ""}
+                  onChange={(e) => setNewMonthlyRevenue(Number(e.target.value))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Employees / Staff</label>
+                <input
+                  type="number"
+                  min={1}
+                  value={newEmployeesCount}
+                  onChange={(e) => setNewEmployeesCount(Math.max(1, Number(e.target.value)))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-4 text-sm">
+              <label className="inline-flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newIsPdi}
+                  onChange={(e) => setNewIsPdi(e.target.checked)}
+                  className="rounded accent-emerald-700"
+                />
+                PDI-Owned
+              </label>
+              <label className="inline-flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newIsWomen}
+                  onChange={(e) => setNewIsWomen(e.target.checked)}
+                  className="rounded accent-amber-600"
+                />
+                Women-Owned
+              </label>
+              <label className="inline-flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newIsYouth}
+                  onChange={(e) => setNewIsYouth(e.target.checked)}
+                  className="rounded accent-sky-600"
+                />
+                Youth-Owned
+              </label>
+              <label className="inline-flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newIsDisability}
+                  onChange={(e) => setNewIsDisability(e.target.checked)}
+                  className="rounded accent-purple-600"
+                />
+                Disability-Owned
+              </label>
+            </div>
+          </div>
+
+          {/* Section 5: POPIA Consent & Submit */}
+          <div className="pt-3 border-t border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <label className="inline-flex items-start gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                required
+                checked={newPopiaConsent}
+                onChange={(e) => setNewPopiaConsent(e.target.checked)}
+                className="mt-0.5 rounded accent-emerald-700"
+              />
+              <span className="text-xs text-slate-700 leading-relaxed">
+                <strong className="text-emerald-800">POPIA Consent:</strong> I confirm that the data subject has
+                provided informed consent for the collection, processing, and storage of their personal information
+                in accordance with the Protection of Personal Information Act, 2013 (POPIA). A digital consent
+                timestamp will be recorded.
+              </span>
+            </label>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm font-semibold"
+              disabled={!newPopiaConsent}
+              className="shrink-0 px-5 py-2.5 rounded-lg bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-2"
             >
-              Save Enterprise
+              <ShieldCheck className="h-4 w-4" /> Register Enterprise with POPIA Consent
             </button>
           </div>
         </form>
