@@ -59,22 +59,22 @@ export default function ExecutiveDashboardPage() {
       <div className="rounded-xl bg-slate-900 text-white border border-slate-800 shadow-sm overflow-hidden">
         <div className="h-1.5 w-full bg-gradient-to-r from-[#e91e8c] via-[#00bcd4] to-emerald-500" />
         <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="h-14 w-56 bg-white rounded-lg px-3 py-1.5 flex items-center shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div className="h-20 sm:h-24 w-64 sm:w-72 bg-black rounded-xl p-2 border border-slate-700/80 shadow-inner flex items-center justify-center shrink-0">
               <img
                 src="/images/kwavuko-logo.png"
                 alt="Kwavuko Communications & Marketing Pty Ltd"
-                className="h-11 w-auto object-contain"
+                className="w-full h-full object-contain"
               />
             </div>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#00bcd4]">
-                Prepared &amp; Presented By • Solution Partner
+                Prepared &amp; Presented By • Commercial Solution Partner
               </p>
-              <h2 className="text-base sm:text-lg font-bold text-white">
+              <h2 className="text-lg sm:text-xl font-bold text-white tracking-wide">
                 Kwavuko Communications &amp; Marketing (Pty) Ltd
               </h2>
-              <p className="text-xs italic text-slate-300">
+              <p className="text-xs sm:text-sm italic text-slate-300 mt-0.5">
                 &ldquo;Bolstering The Knowledge And Information Revolution&rdquo;
               </p>
             </div>
