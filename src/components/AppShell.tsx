@@ -115,7 +115,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="pt-2 border-t border-slate-800 space-y-2">
             <div className="h-8 w-full bg-white rounded px-2 py-1 flex items-center justify-between gap-2">
               <img
-                src="/images/kwavuko-logo.svg"
+                src="/images/kwavuko-logo.png"
                 alt="Kwavuko Communications & Marketing Pty Ltd"
                 className="h-6 w-auto object-contain"
               />

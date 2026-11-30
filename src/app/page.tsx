@@ -62,7 +62,7 @@ export default function ExecutiveDashboardPage() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="h-14 w-56 bg-white rounded-lg px-3 py-1.5 flex items-center shrink-0">
               <img
-                src="/images/kwavuko-logo.svg"
+                src="/images/kwavuko-logo.png"
                 alt="Kwavuko Communications & Marketing Pty Ltd"
                 className="h-11 w-auto object-contain"
               />
