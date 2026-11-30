@@ -7,6 +7,7 @@ import {
   Building2,
   CalendarDays,
   Compass,
+  FileDown,
   FileText,
   LayoutDashboard,
   ShieldCheck,
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { href: "/kiosk", label: "Walk-In Kiosk", icon: TabletSmartphone },
   { href: "/field", label: "Calendar & Field PWA", icon: CalendarDays },
   { href: "/ai-studio", label: "Metered AI Studio", icon: Sparkles },
+  { href: "/NCST_Executive_Pitch_And_Implementation_Playbook.pdf", label: "Executive Pitch (PDF)", icon: FileDown, external: true },
   { href: "/NCST_Platform_User_Manual.pdf", label: "User Manual (PDF)", icon: FileText, external: true },
 ];
 
