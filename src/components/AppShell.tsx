@@ -7,6 +7,7 @@ import {
   Building2,
   CalendarDays,
   Compass,
+  FileText,
   LayoutDashboard,
   ShieldCheck,
   Sparkles,
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
   { href: "/kiosk", label: "Walk-In Kiosk", icon: TabletSmartphone },
   { href: "/field", label: "Calendar & Field PWA", icon: CalendarDays },
   { href: "/ai-studio", label: "Metered AI Studio", icon: Sparkles },
+  { href: "/NCST_Platform_User_Manual.pdf", label: "User Manual (PDF)", icon: FileText, external: true },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -53,6 +55,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
+            if (item.external) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-emerald-300 hover:bg-slate-800 hover:text-white"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <span>{item.label}</span>
+                </a>
+              );
+            }
             return (
               <Link
                 key={item.href}
