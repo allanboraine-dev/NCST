@@ -8,6 +8,10 @@ import {
   Building2,
   CheckCircle2,
   Cpu,
+  Globe,
+  Mail,
+  MapPin,
+  Phone,
   ShieldAlert,
   TrendingUp,
   Users,
@@ -51,6 +55,52 @@ export default function ExecutiveDashboardPage() {
 
   return (
     <div className="space-y-6">
+      {/* Solution Provider Commercial Hero Banner — Kwavuko Communications & Marketing (Pty) Ltd */}
+      <div className="rounded-xl bg-slate-900 text-white border border-slate-800 shadow-sm overflow-hidden">
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#e91e8c] via-[#00bcd4] to-emerald-500" />
+        <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="h-14 w-56 bg-white rounded-lg px-3 py-1.5 flex items-center shrink-0">
+              <img
+                src="/images/kwavuko-logo.svg"
+                alt="Kwavuko Communications & Marketing Pty Ltd"
+                className="h-11 w-auto object-contain"
+              />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#00bcd4]">
+                Prepared &amp; Presented By • Solution Partner
+              </p>
+              <h2 className="text-base sm:text-lg font-bold text-white">
+                Kwavuko Communications &amp; Marketing (Pty) Ltd
+              </h2>
+              <p className="text-xs italic text-slate-300">
+                &ldquo;Bolstering The Knowledge And Information Revolution&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-slate-300">
+            <span className="inline-flex items-center gap-2">
+              <Phone className="h-3.5 w-3.5 text-[#e91e8c] shrink-0" />
+              074 490 4927 | 076 318 1023
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Mail className="h-3.5 w-3.5 text-[#e91e8c] shrink-0" />
+              hello@kwavuko.co.za
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Globe className="h-3.5 w-3.5 text-[#00bcd4] shrink-0" />
+              www.kwavuko.co.za
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="h-3.5 w-3.5 text-[#00bcd4] shrink-0" />
+              182 Du Toitspan Road, Kimberley, 8300 (7Q2G+JH)
+            </span>
+          </div>
+        </div>
+      </div>
+
       {/* Top Hero Banner with Bounded Facility Media Card */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">

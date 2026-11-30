@@ -112,18 +112,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
           </div>
 
-          <div className="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
-            <div className="h-7 w-28 bg-white rounded px-1.5 py-0.5 flex items-center">
+          <div className="pt-2 border-t border-slate-800 space-y-2">
+            <div className="h-8 w-full bg-white rounded px-2 py-1 flex items-center justify-between gap-2">
               <img
-                src="/images/boraine-logo.svg"
-                alt="Boraine Tech (Pty) Ltd"
-                className="h-5 w-auto object-contain"
+                src="/images/kwavuko-logo.svg"
+                alt="Kwavuko Communications & Marketing Pty Ltd"
+                className="h-6 w-auto object-contain"
               />
             </div>
-            <span className="inline-flex items-center gap-1 text-[10px] text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              POPIA Ready
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="h-7 w-28 bg-white rounded px-1.5 py-0.5 flex items-center">
+                <img
+                  src="/images/boraine-logo.svg"
+                  alt="Boraine Tech (Pty) Ltd"
+                  className="h-5 w-auto object-contain"
+                />
+              </div>
+              <span className="inline-flex items-center gap-1 text-[10px] text-emerald-300">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                POPIA Ready
+              </span>
+            </div>
           </div>
         </div>
       </aside>
